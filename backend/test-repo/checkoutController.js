@@ -1,5 +1,9 @@
-import { processPayment } from "./paymentService.js";
+const { processPayment } = require("./paymentService");
 
 function checkout() {
-    processPayment(500);
+    processPayment();
+}
+
+function cancelCheckout() {
+    console.log("Checkout cancelled");
 }
