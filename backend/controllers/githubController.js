@@ -35,7 +35,6 @@ const githubCallback = async (req, res) => {
 
         const {code} = req.query;
 
-
         console.log("Code:", code);
 
         const response = await fetch(

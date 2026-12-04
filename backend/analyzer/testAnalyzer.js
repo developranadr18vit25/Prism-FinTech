@@ -89,5 +89,59 @@ for (const sourceFile of sourceFiles) {
     analyze(sourceFile);
 }
 
-console.log("\nFunction Dependency Graph:\n");
-console.log(graph);
+const reverseGraph = {};
+
+for (const caller in graph) {
+
+    for (const callee of graph[caller]) {
+
+        if (!reverseGraph[callee]) {
+            reverseGraph[callee] = [];
+        }
+
+        reverseGraph[callee].push(caller);
+    }
+}
+
+
+
+function getAffectedFunctions(changedFunction, reverseGraph) {
+
+    const visited = new Set();
+    const queue = [changedFunction];
+
+    visited.add(changedFunction);
+
+    while (queue.length > 0) {
+
+        const current = queue.shift();
+
+        const callers = reverseGraph[current] || [];
+
+        for (const caller of callers) {
+
+            if (!visited.has(caller)) {
+
+                visited.add(caller);
+                queue.push(caller);
+            }
+        }
+    }
+
+    return [...visited];
+}
+
+
+const changedFunction = "orderService.js::updateOrder";
+
+const affectedFunctions = getAffectedFunctions(
+    changedFunction,
+    reverseGraph
+);
+
+console.log("\nAffected Functions:");
+console.log(affectedFunctions);
+
+
+// console.log("\nFunction Dependency Graph:\n");
+// console.log(graph);
