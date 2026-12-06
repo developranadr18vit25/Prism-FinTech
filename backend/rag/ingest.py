@@ -4,13 +4,13 @@ import re
 from dotenv import load_dotenv
 
 from langchain_community.document_loaders import PyPDFLoader
-from langchain_mistralai import MistralAIEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 
 load_dotenv()
 
-PDF_PATH = "../requirements/business_requirements.pdf"
+PDF_PATH = "requirements/business_requirements.pdf"
 DB_PATH = "./rag/vectorStore/chroma-db"
 
 loader = PyPDFLoader(PDF_PATH)
@@ -47,9 +47,8 @@ for requirement in requirements:
             )
         )
 
-embeddings = MistralAIEmbeddings(
-    model="mistral-embed",
-    api_key=os.getenv("MISTRAL_API_KEY")
+embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
 vector_store = Chroma.from_documents(

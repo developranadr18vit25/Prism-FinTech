@@ -4,3 +4,4 @@ package-lock.json
 package.json
 .venv
 backend/requirements/business_requirements.pdf
+backend/rag/vectorStore
