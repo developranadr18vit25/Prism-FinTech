@@ -86,6 +86,20 @@ async function getRepositorySnapshot({ owner, repo, sha, token }) {
     }
 }
 
+
 module.exports = {
     getRepositorySnapshot
 };
+
+
+getRepositorySnapshot({
+    owner: "developranadr18vit25",
+    repo: "JobX-Backend",
+    sha: "b4f56a0cbc47036c01a7969b4ead55a0fa9fa77d"
+})
+    .then(repoPath => {
+        console.log(repoPath);
+    })
+    .catch(error => {
+        console.error(error);
+    });
