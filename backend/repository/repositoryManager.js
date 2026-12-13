@@ -1,4 +1,6 @@
 
+
+// here we are capturing a snapshot of the git repo using tarball api and cache it in a local follder and provide the path to the typescript complier for analysis
 const fs = require("fs");
 const path = require("path");
 const os = require("os");

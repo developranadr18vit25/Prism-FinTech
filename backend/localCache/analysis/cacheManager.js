@@ -1,6 +1,6 @@
 
 
-// basically storing the analysis provided by prism for a particular repo commit SHA
+// basically storing the code graph and the function code for a particular repo commit SHA
 const fs = require("fs");
 const path = require("path");
 
